@@ -1,0 +1,53 @@
+[package]
+name = "rust_lib_nerune"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.11.1"
+# HTTP 客户端 - 使用 rustls + webpki-roots
+reqwest = { version = "0.13.1", features = [
+    "json",
+    "rustls",
+    "webpki-roots",
+    "cookies",
+    "form",
+], default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+webpki-roots = "1.0.5"
+# 序列化
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+# 异步运行时
+tokio = { version = "1.49.0", features = ["full"] }
+# 错误处理
+anyhow = "1.0.100"
+# Cookie 处理
+cookie = "0.18.1"
+# URL 解析
+url = "2.5.8"
+# 二维码生成（可选，用于调试）
+qrcode = "0.14.1"
+# WBI 签名
+md5 = "0.8.0"
+urlencoding = "2.1"
+# 正则表达式（用于 HTML 清理）
+regex = "1.11"
+rsa = { version = "0.9.10", features = ["std"] }
+sha2 = "0.10.9"
+hex = "0.4.3"
+rand = "0.9.2"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+[dev-dependencies]
+# 异步测试运行时
+tokio-test = "0.4"
+# HTTP mock
+wiremock = "0.6"
+# 临时文件处理（测试用）
+tempfile = "3.8"
